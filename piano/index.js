@@ -58,23 +58,21 @@ function load(){
         selected_children =e.target.children
         if(e.target.localName == "span"){
             selected_children = e.target.parentElement.children
-            console.log(selected_children)
         }
         selected_child = selected_children[selected_children.length - 1].innerText
         if(selected_child in altNames)
           selected_child = altNames[selected_child]
-        else{
+        let audio = new Audio(`./Keysounds/${selected_child}.mp3`)
+        audio.play()
+        if(!(selected_child in altNames)){
           key.style.setProperty("--active-color", color_keys[selected_child[0]]);
           key.classList.add("key_active");
         }
-        let audio = new Audio(`./Keysounds/${selected_child}.mp3`)
-        audio.play()
         setTimeout(() => {
           key.classList.remove("key_active");
         }, 2000);
       })
   })
-  console.log(clean_notes)
 }
 
 document.addEventListener("DOMContentLoaded",()=>{
@@ -101,7 +99,7 @@ let percent = 0;
 let percent_breakpoint = 0;
 let isRotating = false;
 
-document.addEventListener("mousedown", (e) => {
+document.addEventListener("pointerdown", (e) => {
         if (e.target.closest(".img_knob")) {
           isRotating = true;
         }
@@ -131,14 +129,13 @@ const rotateKnob = (e) => {
   }
 };
 
-document.addEventListener("mousemove", rotateKnob);
+document.addEventListener("pointermove", rotateKnob);
 
-document.addEventListener("mouseup", () => {
+document.addEventListener("pointerup", () => {
 isRotating = false;
       });
 
 function change_keys(tone){
-  console.log("centro")
   all_keys.forEach((key,index)=>{
           if(index == 7)
         tone +=1
