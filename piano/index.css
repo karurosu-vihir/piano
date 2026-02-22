@@ -1,0 +1,133 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+}
+
+main{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 100px;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.piano-container{
+    display: flex;
+    grid-row: auto;
+}
+
+.keys, .subkey{
+    width: 90px;
+    height: 300px;
+    border: 2px solid black;
+}
+
+.keys{
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  align-items: center;
+  background-color: whitesmoke;
+}
+
+.key_active {
+  background-color: var(--active-color);
+}
+
+.lonely_keys{
+    justify-content: flex-end;
+}
+
+.keys span{
+    display: block;
+    color: gray;
+    margin-bottom: 15px;
+    text-decoration: underline;
+    text-decoration-color: gray;
+    user-select: none;
+}
+
+.subkey{
+  width: 60px;
+  height: 150px;
+  background-color: black;
+  position: relative;
+  left: 49px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.subkey span{
+    font-size: 10px;
+}
+
+.piano-control{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.piano-control img{
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    user-select: none;
+    z-index: 3;
+}
+
+.slider {
+        width: 300px;
+        height: 300px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        user-select: none;
+      }
+      .knob {
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+@media screen and (max-width: 1300px) {
+    .keys, .subkey{
+        width: 60px;
+        height: 200px;
+    }
+
+    .subkey{
+        width: 30px;
+        height: 100px;
+        left: 29px;
+    }
+}
+
+@media screen and (max-width: 890px) {
+    .keys, .subkey{
+        width: 30px;
+        height: 100px;
+    }
+
+    .subkey{
+        width: 15px;
+        height: 50px;
+        left: 14px;
+    }
+    .piano-control img{
+        width: 150px;
+        height: 150px;
+    }
+
+    .slider .knob{
+        width: 150px;
+        height: 150px;
+    }
+}
